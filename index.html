@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LifeCare Multi-Speciality Clinic | Trusted Healthcare in Your City</title>
+    <meta name="description" content="LifeCare Multi-Speciality Clinic offers quality healthcare with expert doctors, modern facilities, and compassionate care. Book appointments for Cardiology, Dental, Orthopaedics, and more.">
+    <meta name="theme-color" content="#0077B6">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('lifecare-theme');
+            if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches))
+                document.documentElement.setAttribute('data-theme', 'dark');
+            else
+                document.documentElement.removeAttribute('data-theme');
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#home" class="skip-link">Skip to main content</a>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-pulse">
+            <div class="loader-heart"><i class="fas fa-heartbeat"></i></div>
+        </div>
+        <p class="loader-text">LifeCare Clinic</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div class="toast-text">
+            <strong>Appointment Booked!</strong>
+            <span class="toast-subtext">We will contact you shortly to confirm.</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="logo-text">
+                    <span>LifeCare</span>
+                    <span>Multi-Speciality Clinic</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#appointment" class="nav-cta"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+            </ul>
+
+            <div class="nav-right-wrap">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="icon-moon"><i class="fas fa-moon"></i></span>
+                    <span class="icon-sun"><i class="fas fa-sun"></i></span>
+                </button>
+                <a href="tel:+919876543210" class="nav-phone" aria-label="Call us">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 98765 43210</span>
+                </a>
+            </div>
+
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile overlay (tap to close) -->
+    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+    <!-- Mobile menu drawer -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main menu">
+        <div class="mobile-menu-inner">
+            <header class="mobile-menu-header">
+                <a href="#home" class="mobile-menu-logo">
+                    <span class="mobile-menu-logo-icon"><i class="fas fa-plus"></i></span>
+                    <span>LifeCare</span>
+                </a>
+                <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <nav class="mobile-menu-nav" aria-label="Primary">
+                <a href="#home" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-home"></i></span>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-info-circle"></i></span>
+                    <span>About Us</span>
+                </a>
+                <a href="#services" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-stethoscope"></i></span>
+                    <span>Services</span>
+                </a>
+                <a href="#doctors" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-user-md"></i></span>
+                    <span>Our Doctors</span>
+                </a>
+                <a href="#testimonials" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-quote-left"></i></span>
+                    <span>Testimonials</span>
+                </a>
+                <a href="#contact" class="mobile-menu-link">
+                    <span class="mobile-menu-icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <span>Contact</span>
+                </a>
+            </nav>
+            <div class="mobile-menu-actions">
+                <button type="button" class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" aria-label="Toggle dark mode">
+                    <span class="icon-moon"><i class="fas fa-moon"></i></span>
+                    <span class="icon-sun"><i class="fas fa-sun"></i></span>
+                </button>
+                <a href="#appointment" class="mobile-menu-cta">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Appointment
+                </a>
+                <a href="tel:+919876543210" class="mobile-menu-phone">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+91 98765 43210</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-circle"></i>
+                    Trusted by 25,000+ Patients Across India
+                </div>
+                <h1>Your Health Is Our <span>Top Priority</span></h1>
+                <p>Experience world-class healthcare with compassionate doctors, advanced diagnostics, and personalised treatment plans — all under one roof in the heart of your city.</p>
+                <div class="hero-buttons">
+                    <a href="#appointment" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Appointment
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        <i class="fas fa-stethoscope"></i>
+                        Our Services
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>25K+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>30+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4.9</h3>
+                        <p>Google Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-main">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=900&q=80" alt="Doctor with patient - LifeCare Clinic" class="hero-img" width="900" height="600">
+                        <div class="hero-doctor-illustration">
+                            <p>Compassionate Care,<br>Advanced Medicine</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-1">
+                        <div class="fc-icon" style="background:#E0F2FE; color:var(--primary);">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="fc-text">
+                            <span>100% Safe</span>
+                            <small>NABH Accredited</small>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="fc-icon" style="background:#DCFCE7; color:var(--accent);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="fc-text">
+                            <span>24/7 Emergency</span>
+                            <small>Always Available</small>
+                        </div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="fc-icon" style="background:#FEF3C7; color:#D97706;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="fc-text">
+                            <span>4.9 Rating</span>
+                            <small>2,400+ Reviews</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <div class="about-image-main">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="LifeCare Clinic facility" class="about-img" loading="lazy" width="800" height="450">
+                    </div>
+                    <div class="about-experience">
+                        <h3>15+</h3>
+                        <p>Years of<br>Excellence</p>
+                    </div>
+                </div>
+                <div class="about-content reveal-right">
+                    <h3>About Our Clinic</h3>
+                    <h2>Providing Quality Healthcare Since 2009</h2>
+                    <p>LifeCare Multi-Speciality Clinic was founded with a vision to provide accessible, affordable, and world-class healthcare to every family. Located in the heart of the city, our state-of-the-art facility is equipped with the latest medical technology and staffed by experienced specialists.</p>
+                    <p>We believe in treating patients like family — with empathy, transparency, and personalised attention. From routine check-ups to complex surgeries, we are your trusted healthcare partner at every step.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>NABH Accredited</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cashless Insurance</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern Equipment</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Emergency</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Affordable Pricing</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Free Follow-ups</span>
+                        </div>
+                    </div>
+                    <a href="#appointment" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Your Visit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-hand-holding-medical"></i> Our Services</div>
+                <h2>Comprehensive Healthcare Solutions</h2>
+                <p>We offer a wide range of medical services to cater to all your health needs under one roof.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal" style="transition-delay: 0.1s">
+                    <div class="service-icon" style="background: #E0F2FE; color: var(--primary);">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardiology</h3>
+                    <p>Expert heart care with advanced ECG, Echo, TMT, and cardiac consultations for all age groups.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.2s">
+                    <div class="service-icon" style="background: #DCFCE7; color: var(--accent);">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Dental Care</h3>
+                    <p>Complete dental solutions including RCT, implants, braces, teeth whitening & cosmetic dentistry.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.3s">
+                    <div class="service-icon" style="background: #FEF3C7; color: #D97706;">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Orthopaedics</h3>
+                    <p>Joint replacement, fracture care, sports injuries & spine treatment by experienced surgeons.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.4s">
+                    <div class="service-icon" style="background: #FEE2E2; color: #DC2626;">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Paediatrics</h3>
+                    <p>Specialised child healthcare, vaccinations, growth monitoring & newborn care facilities.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.5s">
+                    <div class="service-icon" style="background: #EDE9FE; color: #7C3AED;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Neurology</h3>
+                    <p>Advanced diagnosis & treatment for brain, spine, and nerve disorders with EEG & NCV facilities.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.6s">
+                    <div class="service-icon" style="background: #FCE7F3; color: #DB2777;">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>Gynaecology</h3>
+                    <p>Complete women's health services — maternity care, laparoscopy, fertility treatment & counselling.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.7s">
+                    <div class="service-icon" style="background: #ECFDF5; color: #059669;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Ophthalmology</h3>
+                    <p>Cataract surgery, LASIK, glaucoma treatment & comprehensive eye check-ups with latest equipment.</p>
+                </div>
+                <div class="service-card reveal" style="transition-delay: 0.8s">
+                    <div class="service-icon" style="background: #FFF7ED; color: #EA580C;">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3>Diagnostics</h3>
+                    <p>Full-body health check-ups, digital X-ray, ultrasound, CT scan & pathology lab services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-user-md"></i> Our Doctors</div>
+                <h2>Meet Our Expert Specialists</h2>
+                <p>Our team of highly qualified and experienced doctors is committed to providing the best possible care.</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card reveal" style="transition-delay: 0.1s">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Rajesh Sharma" class="doctor-img" loading="lazy" width="400" height="280">
+                        <div class="doctor-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Rajesh Sharma</h3>
+                        <p class="specialization">Cardiologist</p>
+                        <p class="qualification">MBBS, MD (Cardiology), FACC</p>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (320 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal" style="transition-delay: 0.2s">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Priya Patel" class="doctor-img" loading="lazy" width="400" height="280">
+                        <div class="doctor-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Patel</h3>
+                        <p class="specialization">Gynaecologist</p>
+                        <p class="qualification">MBBS, MS (OBG), DNB</p>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8 (290 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal" style="transition-delay: 0.3s">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Dr. Amit Kumar" class="doctor-img" loading="lazy" width="400" height="280">
+                        <div class="doctor-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Amit Kumar</h3>
+                        <p class="specialization">Orthopaedic Surgeon</p>
+                        <p class="qualification">MBBS, MS (Ortho), MCh</p>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (265 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal" style="transition-delay: 0.4s">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&q=80" alt="Dr. Sneha Gupta" class="doctor-img" loading="lazy" width="400" height="280">
+                        <div class="doctor-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sneha Gupta</h3>
+                        <p class="specialization">Paediatrician</p>
+                        <p class="qualification">MBBS, MD (Paediatrics), IAP Fellow</p>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (410 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="section-container">
+            <div class="appointment-grid">
+                <div class="appointment-info reveal-left">
+                    <h3>Book Appointment</h3>
+                    <h2>Schedule Your Visit With Our Expert Doctors</h2>
+                    <p>Fill the form and our team will get back to you within 30 minutes to confirm your slot.</p>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="ic-icon" style="background:#E0F2FE; color:var(--primary);">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="ic-icon" style="background:#DCFCE7; color:var(--accent);">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Working Hours</h4>
+                                <p>Mon–Sat: 8:00 AM – 8:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="ic-icon" style="background:#FEF3C7; color:#D97706;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>123 Health Street, City – 400001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="appointment-form-wrapper reveal-right">
+                    <h3>Book Your Appointment</h3>
+                    <form id="appointmentForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name <span>*</span></label>
+                            <input type="text" name="name" id="name" placeholder="Enter your full name">
+                            <span class="error-message" id="nameError">Please enter your name.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number <span>*</span></label>
+                            <input type="tel" name="phone" id="phone" placeholder="e.g. 9876543210">
+                            <span class="error-message" id="phoneError">Please enter a valid 10-digit phone number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Email <span>*</span></label>
+                            <input type="email" name="email" id="email" placeholder="your@email.com">
+                            <span class="error-message" id="emailError">Please enter a valid email address.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Department <span>*</span></label>
+                            <select name="department" id="department">
+                                <option value="">Select department</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="dental">Dental Care</option>
+                                <option value="ortho">Orthopaedics</option>
+                                <option value="paediatrics">Paediatrics</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="gynaecology">Gynaecology</option>
+                                <option value="ophthalmology">Ophthalmology</option>
+                                <option value="diagnostics">Diagnostics</option>
+                            </select>
+                            <span class="error-message" id="departmentError">Please select a department.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date <span>*</span></label>
+                            <input type="date" name="date" id="date">
+                            <span class="error-message" id="dateError">Please select a date.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time <span>*</span></label>
+                            <select name="time" id="time">
+                                <option value="">Select time slot</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                            </select>
+                            <span class="error-message" id="timeError">Please select a time slot.</span>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Message (optional)</label>
+                            <textarea name="message" id="message" placeholder="Brief description of your concern"></textarea>
+                        </div>
+                        <div class="form-group full-width form-submit">
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i> Submit Appointment Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-quote-left"></i> Testimonials</div>
+                <h2>What Our Patients Say</h2>
+                <p>Real stories from people who trusted LifeCare for their health and wellness.</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <blockquote>Excellent clinic! Dr. Rajesh is very patient and explained everything clearly. The staff is courteous and the facility is clean. Highly recommend for heart-related check-ups.</blockquote>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Mahesh Kulkarni" class="testimonial-avatar-img" loading="lazy" width="56" height="56">
+                                <div class="testimonial-author-info">
+                                    <h4>Mahesh Kulkarni</h4>
+                                    <p>Cardiology Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <blockquote>My child's treatment was handled with such care by Dr. Sneha. The paediatric section is child-friendly and the team made us feel at ease. Thank you LifeCare!</blockquote>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Anita Nair" class="testimonial-avatar-img" loading="lazy" width="56" height="56">
+                                <div class="testimonial-author-info">
+                                    <h4>Anita Nair</h4>
+                                    <p>Parent of Paediatric Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <blockquote>Got my knee replacement done here. Dr. Amit and the entire ortho team were professional and supportive. Recovery was smooth. Great experience overall.</blockquote>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80" alt="Vikram Reddy" class="testimonial-avatar-img" loading="lazy" width="56" height="56">
+                                <div class="testimonial-author-info">
+                                    <h4>Vikram Reddy</h4>
+                                    <p>Orthopaedics Patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button type="button" class="slider-btn" id="prevBtn" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button type="button" class="slider-btn" id="nextBtn" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag"><i class="fas fa-envelope"></i> Contact Us</div>
+                <h2>Get In Touch</h2>
+                <p>Visit us, call us, or drop a message — we are here to help.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <div class="contact-card reveal">
+                        <div class="cc-icon" style="background:#E0F2FE; color:var(--primary);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Health Street, Near City Mall,<br>City – 400001, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-card reveal">
+                        <div class="cc-icon" style="background:#DCFCE7; color:var(--accent);">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210<br>+91 98765 43211 (Emergency)</p>
+                        </div>
+                    </div>
+                    <div class="contact-card reveal">
+                        <div class="cc-icon" style="background:#FEF3C7; color:#D97706;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@lifecareclinic.com<br>appointments@lifecareclinic.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-wrapper reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.715836389884!2d72.8777!3d19.0761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzM0LjAiTiA3MsKwNTInMzkuNyJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="LifeCare Clinic Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <span class="footer-logo-icon"><i class="fas fa-plus"></i></span>
+                        <span class="footer-logo-text">LifeCare</span>
+                        <span class="footer-logo-tagline">Multi-Speciality Clinic</span>
+                    </a>
+                    <p class="footer-desc">Your trusted healthcare partner. Quality care, compassionate doctors, and modern facilities — all under one roof.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="footer-social-extra" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#doctors">Our Doctors</a></li>
+                            <li><a href="#appointment">Book Appointment</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="#services">Cardiology</a></li>
+                            <li><a href="#services">Dental Care</a></li>
+                            <li><a href="#services">Orthopaedics</a></li>
+                            <li><a href="#services">Paediatrics</a></li>
+                            <li><a href="#services">Diagnostics</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LifeCare Multi-Speciality Clinic. All rights reserved.</p>
+                <p class="footer-credit">Designed for Indian local businesses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
